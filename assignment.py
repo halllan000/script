@@ -23,7 +23,7 @@ The reference section at the bottom shows syntax examples.
 """
 
 # ============================================
-# SAMPLE DATA - Don't modify this section
+# SAMPLE DATA - Don't modify this section ❌❌❌❌
 # ============================================
 # Pre-loaded playlists for demonstration
 SAMPLE_PLAYLISTS = {
@@ -346,17 +346,13 @@ def view_stats():
     # Basic stats
     print(f"📀 Total songs in playlist: {len(my_playlist)}")
     print(f"⭐ Favorite songs: {len(favorites)}")
-
-    # TODO: Check if favorites is a subset of my_playlist
     favorites.issubset(my_playlist)
-
-    # TODO: Calculate percentage of playlist that are favorites
     (len(favorites) / len(my_playlist)) * 100
 
     print(f"\n👥 Compared to Friends:")
     for friend, songs in friends_playlists.items():
-        # TODO: Calculate how many songs you share with each friend
-        common = my_playlist & all_friend_songs
+
+        common = my_playlist & friends_playlists[friend]
         print(f"   {friend}: {len(common)} songs in common")
 
 
@@ -386,21 +382,10 @@ def check_relationships():
     print(f"\n📊 Comparing with {friend}:")
     print(f"   Your songs: {len(my_playlist)}")
     print(f"   {friend}'s songs: {len(friend_songs)}")
-
-    # TODO: Check various relationships
-    # 1. Is my_playlist a subset of friend_songs?
-    # 2. Is my_playlist a superset of friend_songs?
-    # 3. Are they disjoint (no common songs)?
-    # 4. Are they equal?
-    #
-    # HINT: Use .issubset(), .issuperset(), .isdisjoint()
-    # HINT: Use == for equality
-    # HINT: Use < for proper subset, > for proper superset
-
-    # YOUR CODE HERE:
-    # Replace the pass with your comparison logic!
-    pass
-
+    print("is Mine part of Friends : ", my_playlist.issubset(friend_songs))
+    print("is Friends part of Mine : ", my_playlist.issuperset(friend_songs))
+    print("Mine and Friend have no common songs : ", my_playlist.isdisjoint(friend_songs))
+    print("Mine and Friend have the same songs : ", my_playlist == friend_songs)
 
 # ============================================
 # View Friend's Playlist - Done for you
